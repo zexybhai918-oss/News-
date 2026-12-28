@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<title>AMIT NEWS - Hindi News</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#f2f2f2;padding-bottom:70px}
+.header{background:#cc0000;color:#fff;text-align:center;padding:12px;position:sticky;top:0;z-index:10}
+.header b{font-size:36px}
+.header p{font-size:12px}
+.menu{display:flex;overflow-x:auto;background:#fff;white-space:nowrap;border-bottom:1px solid #ddd}
+.menu a{padding:12px 15px;text-decoration:none;color:#000;font-weight:bold;font-size:15px}
+.menu a.active{color:#cc0000;border-bottom:3px solid #cc0000}
+.break{background:#cc0000;color:#fff;display:flex;align-items:center;padding:8px;margin:8px;border-radius:8px}
+.break span{background:#fff;color:#cc0000;padding:4px 8px;border-radius:5px;font-weight:bold;font-size:13px;white-space:nowrap}
+.break marquee{margin-left:8px;font-weight:bold}
+.big{margin:10px;border-radius:12px;overflow:hidden;position:relative;background:#000;display:block}
+.big img{width:100%;height:240px;object-fit:cover}
+.big .txt{position:absolute;bottom:0;padding:12px;color:#fff;background:linear-gradient(transparent,#000);width:100%}
+.big .txt b{font-size:19px}
+.card{background:#fff;margin:10px;padding:10px;border-radius:10px;display:flex;gap:10px;text-decoration:none;color:#000}
+.card img{width:110px;height:75px;object-fit:cover;border-radius:8px}
+.card b{font-size:15px}
+.card small{color:#888}
+.sec{background:#fff;margin:10px;padding:10px;border-radius:10px}
+.sec h3{margin-bottom:10px}
+.cricket{display:flex;gap:10px;overflow-x:auto}
+.cric{min-width:160px;border-radius:10px;overflow:hidden;position:relative;color:#fff}
+.cric img{width:100%;height:130px;object-fit:cover}
+.cric div{position:absolute;bottom:0;padding:8px;background:linear-gradient(transparent,#000);font-size:13px;font-weight:bold}
+.liveBox{background:#fff;margin:10px;padding:12px;border-radius:10px;border:1px solid #ffcccc;text-align:center}
+.weather{background:linear-gradient(#1e90ff,#00bfff);color:#fff;margin:10px;padding:15px;border-radius:12px}
+.weather h2{font-size:38px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd}
+.bottom a{flex:1;text-align:center;padding:8px 0;text-decoration:none;color:#000;font-size:12px}
+.bottom a.active{color:#cc0000;font-weight:bold}
+.btn{display:block;background:#000;color:#fff;text-align:center;padding:13px;margin:10px;text-decoration:none;border-radius:8px;font-weight:bold}
+.video iframe{width:100%;height:200px;border-radius:10px;border:none}
+.adminLink{display:block;text-align:center;padding:8px;color:#888;font-size:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="header"><b>AMIT NEWS</b><p>मणकापुर • यूपी • भारत - सबसे तेज़ खबर</p></div>
+<div class="menu"><a href="#" class="active">होम</a><a href="#news">देश</a><a href="#news">दुनिया</a><a href="#news">राज्य</a><a href="#news">मनोरंजन</a><a href="#sports">खेल</a><a href="#news">टेक</a></div>
+<div class="break"><span>⚡ ब्रेकिंग न्यूज़</span><marquee id="breakText">दिल्ली में भारी बारिश का अलर्ट...</marquee></div>
+
+<div id="myNews"></div>
+<a href="admin.html" class="adminLink">🔐 Admin Login</a>
+<div id="topNews"></div>
+
+<div class="sec" id="news"><h3>📰 ताज़ा खबर - ऑटो अपडेट</h3><div id="newsList">Loading News... 2 Second Ruko...</div></div>
+
+<div class="sec" id="sports"><h3>🏏 क्रिकेट</h3>
+<div class="cricket">
+<a class="cric" href="https://www.google.com/search?q=india+cricket+live+score" target="_blank"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=400"><div>T20 - भारत ने ऑस्ट्रेलिया को 6 विकेट से हराया</div></a>
+<a class="cric" href="https://www.google.com/search?q=ipl+2026+auction" target="_blank"><img src="https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=400"><div>IPL 2026: मेगा ऑक्शन की तारीख घोषित</div></a>
+</div>
+<div class="liveBox"><b style="color:red">● LIVE</b> &nbsp; IND 186/4 (18.2) vs AUS 182/7 (20) &nbsp; <b style="color:green">भारत 6 विकेट से जीत</b><br><a href="https://www.google.com/search?q=live+cricket+score" target="_blank" style="color:blue">Live Score Dekho 👉</a></div>
+</div>
+
+<div class="sec"><h3>🎥 वीडियो न्यूज़</h3>
+<div class="video"><iframe src="https://www.youtube.com/embed/9bZkp7q19f0" allowfullscreen></iframe></div>
+<a href="https://www.youtube.com/results?search_query=aaj+tak+live+news+hindi" target="_blank" style="display:block;text-align:center;padding:10px;color:blue">और वीडियो देखो 👉</a>
+</div>
+
+<div class="sec"><h3>🌦️ मौसम - दिल्ली / यूपी</h3></div>
+<div class="weather"><small>नई दिल्ली</small><h2>☀️ 28°C</h2><p>आंशिक बादल छाए रहेंगे<br>अधिकतम 32° | न्यूनतम 24°</p><p style="margin-top:10px">मुंबई 29° &nbsp; लखनऊ 31° &nbsp; पटना 30° &nbsp; जयपुर 33°</p><a href="https://www.google.com/search?q=up+mausam+today" target="_blank" style="color:#fff">UP का मौसम देखो 👉</a></div>
+
+<div class="sec"><h3>💼 नौकरी / योजना</h3>
+<a class="card" href="https://www.sarkariresult.com/" target="_blank"><b>UP Police Bharti 2026 - Apply Online 👉</b></a>
+<a class="card" href="https://www.sarkariresult.com/" target="_blank"><b>PM Awas Yojana List 2026 👉</b></a>
+</div>
+
+<a class="btn" href="https://instagram.com/its_varma_307">📸 INSTAGRAM - @its_varma_307 FOLLOW KARO</a>
+<div class="bottom"><a href="#" class="active">🏠<br>होम</a><a href="https://www.youtube.com/results?search_query=hindi+news">▶️<br>वीडियो</a><a href="https://news.google.com/">📰<br>ई-पेपर</a><a href="https://www.google.com/search?q=news+photo">📸<br>फोटो</a><a href="https://www.youtube.com/results?search_query=aaj+tak+live">📺<br>लाइव TV</a></div>
+
+<script>
+// Admin ki khabar dikhao
+let my = JSON.parse(localStorage.getItem('amit_news')||'[]');
+let br = localStorage.getItem('amit_breaking');
+if(br){ document.getElementById('breakText').innerHTML = br; }
+if(my.length>0){
+document.getElementById('myNews').innerHTML = `<div class="sec"><h3>🔥 AMIT NEWS - Meri Khabar</h3>` + my.map(n=>`<a class="card" href="#"><div><b>${n.title}</b><br><small>${n.time} • Mankapur</small><br><small>${n.desc||''}</small></div><img src="${n.img||'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=300'}"></a>`).join('') + `</div>`;
+}
+// Google News Auto
+function loadNews(){
+fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi"))
+.then(r=>r.json()).then(d=>{
+if(d.items){
+let first=d.items[0];
+if(!br) document.getElementById('breakText').innerHTML = first.title;
+document.getElementById('topNews').innerHTML = `<a href="${first.link}" target="_blank" class="big"><img src="${first.thumbnail || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800'}"><div class="txt"><span style="background:red;padding:3px 6px;font-size:12px;border-radius:4px">देश</span><br><b>${first.title}</b><br><small>नई दिल्ली | 2 घंटे पहले</small></div></a>`;
+document.getElementById('newsList').innerHTML = d.items.slice(1,7).map(it=>{
+let img=it.thumbnail || "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=300";
+return `<a class="card" href="${it.link}" target="_blank"><div><b>${it.title}</b><br><small>1 घंटा पहले • क्लिक करके पढ़ो 👉</small></div><img src="${img}"></a>`;
+}).join('');
+}
+}).catch(e=>{
+document.getElementById('newsList').innerHTML = `<a class="card" href="https://news.google.com/" target="_blank"><b>News देखने के लिए यहाँ क्लिक करो 👉</b></a>`;
+});
+}
+loadNews();
+</script>
+</body>
+</html>
