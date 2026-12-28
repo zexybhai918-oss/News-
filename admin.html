@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin - AMIT NEWS</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:Arial;background:#f2f2f2;padding:15px}input,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ddd}button{background:#cc0000;color:#fff;padding:14px;width:100%;border:none;border-radius:8px;font-weight:bold;font-size:16px}.box{background:#fff;padding:15px;border-radius:10px}</style>
+</head>
+<body>
+<div class="box">
+<h2>🔐 AMIT NEWS - ADMIN</h2>
+<div id="login">
+<input type="password" id="pass" placeholder="Password Daalo">
+<button onclick="login()">LOGIN</button>
+<p>Password sirf Amit ko pata hai 🔐</p>
+</div>
+<div id="panel" style="display:none">
+<h3>✍️ Apni Khabar Daalo</h3>
+<input id="title" placeholder="Khabar ka Title - Jaise Mankapur me...">
+<input id="img" placeholder="Photo ka Link - Khali chhodo to auto photo aayegi">
+<textarea id="desc" placeholder="Poori Khabar Likho..."></textarea>
+<button onclick="saveNews()">✅ KHABAR PUBLISH KARO</button>
+<h3>🔴 Breaking News Badlo</h3>
+<input id="breaking" placeholder="Breaking News Likho...">
+<button onclick="saveBreaking()">🔴 BREAKING UPDATE KARO</button>
+<button onclick="clearAll()" style="background:#333;margin-top:10px">🗑️ Sab Khabar Delete Karo</button>
+<p id="msg" style="color:green;font-weight:bold"></p>
+<a href="index.html">👉 Website Dekho</a>
+</div>
+</div>
+<script>
+function login(){ if(document.getElementById('pass').value=="@Amit12"){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; } else { alert("Galat Password!"); } }
+function saveNews(){
+let t=document.getElementById('title').value;
+if(!t){alert("Title to likho!");return;}
+let n={title:t, img:document.getElementById('img').value, desc:document.getElementById('desc').value, time:new Date().toLocaleString('hi-IN')};
+let old=JSON.parse(localStorage.getItem('amit_news')||'[]'); old.unshift(n); localStorage.setItem('amit_news', JSON.stringify(old));
+document.getElementById('msg').innerHTML="✅ Khabar Publish Ho Gayi!";
+}
+function saveBreaking(){ localStorage.setItem('amit_breaking', document.getElementById('breaking').value); document.getElementById('msg').innerHTML="✅ Breaking Update Ho Gayi!"; }
+function clearAll(){ localStorage.removeItem('amit_news'); localStorage.removeItem('amit_breaking'); alert("Sab Delete Ho Gaya!"); }
+</script>
+</body>
+</html>
